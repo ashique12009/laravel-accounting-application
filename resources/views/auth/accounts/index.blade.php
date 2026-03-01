@@ -109,6 +109,10 @@
             </tbody>
           </table>
 
+          <div class="mt-4">
+            {{ $accounts->links() }}
+          </div>
+
         </div>
       </div>
     </div>

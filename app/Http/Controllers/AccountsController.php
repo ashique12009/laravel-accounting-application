@@ -12,7 +12,7 @@ class AccountsController extends Controller {
   public function index() {
     $accounts = Account::with('parent')
         ->orderBy('account_code')
-        ->get();
+        ->paginate(30);
 
     return view('auth.accounts.index', compact('accounts'));
   }
