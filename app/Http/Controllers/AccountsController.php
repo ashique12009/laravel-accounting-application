@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Http\Requests\StoreAccountRequest;
+use App\Http\Requests\UpdateAccountRequest;
 use App\Models\Account;
 use Illuminate\Http\Request;
 
@@ -45,33 +46,22 @@ class AccountsController extends Controller {
     return view('auth.accounts.edit', compact('account', 'accounts'));
   }
 
-  public function update(Request $request, Account $account) {
-    $data = $request->validate([
-      'account_code' => [
-        'required',
-        'string',
-        'unique:accounts,account_code,' . $account->id
-      ],
-      'account_name' => ['required', 'string'],
-      'account_type' => ['required', 'in:asset,liability,capital,revenue,expense'],
-      'parent_id'    => ['nullable', 'exists:accounts,id'],
-      'is_active'    => ['nullable', 'boolean'],
-    ]);
+  public function update(UpdateAccountRequest $request, Account $account) {
+    $data = $request->validated();
 
-    // prevent self as parent (extra safety)
-    if ($data['parent_id'] ?? null) {
-      if ($data['parent_id'] == $account->id) {
-        return back()->withErrors(['parent_id' => 'Account cannot be its own parent']);
-      }
+    // Prevent self as parent
+    if (($data['parent_id'] ?? null) == $account->id) {
+      return back()->withErrors(['parent_id' => 'Account cannot be its own parent']);
     }
 
+    // Ensure boolean value for is_active
     $data['is_active'] = $request->boolean('is_active');
 
     $account->update($data);
 
     return redirect()
-      ->route('accounts.index')
-      ->with('success', 'Account updated successfully');
+        ->route('accounts.index')
+        ->with('success', 'Account updated successfully');
   }
 
   public function destroy(Account $account) {
