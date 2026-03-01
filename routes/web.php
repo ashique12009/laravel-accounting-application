@@ -32,4 +32,5 @@ Route::middleware('auth')->group(function () {
 
   // Settings
   Route::get('/settings', [SettingsController::class, 'index'])->name('settings.index');
+  Route::post('/settings/fiscal-year', [SettingsController::class, 'updateFiscalYear'])->name('settings.fiscal-year.update');
 });
