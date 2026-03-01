@@ -18,9 +18,9 @@
           <x-nav-link :href="route('accounts.index')" :active="request()->routeIs('accounts.index')">
             {{ __('Accounts') }}
           </x-nav-link>
-          {{-- <x-nav-link :href="route('settings')" :active="request()->routeIs('settings')">
+          <x-nav-link :href="route('settings.index')" :active="request()->routeIs('settings.index')">
             {{ __('Settings') }}
-          </x-nav-link> --}}
+          </x-nav-link>
         </div>
       </div>
 
@@ -78,6 +78,10 @@
 
       <x-responsive-nav-link :href="route('accounts.index')" :active="request()->routeIs('accounts.index')">
         {{ __('Accounts') }}
+      </x-responsive-nav-link>
+
+      <x-responsive-nav-link :href="route('settings.index')" :active="request()->routeIs('settings.index')">
+        {{ __('Settings') }}
       </x-responsive-nav-link>
     </div>
 

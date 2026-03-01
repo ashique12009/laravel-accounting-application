@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\AccountsController;
 use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\SettingsController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
@@ -28,4 +29,7 @@ Route::middleware('auth')->group(function () {
   // Route::get('/accounts/{account}/edit', [AccountsController::class, 'edit'])->name('accounts.edit');
   // Route::patch('/accounts/{account}', [AccountsController::class, 'update'])->name('accounts.update');
   // Route::delete('/accounts/{account}', [AccountsController::class, 'destroy'])->name('accounts.destroy');
+
+  // Settings
+  Route::get('/settings', [SettingsController::class, 'index'])->name('settings.index');
 });
