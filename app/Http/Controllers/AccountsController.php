@@ -36,6 +36,44 @@ class AccountsController extends Controller {
       ->with('success', 'Account created successfully');
   }
 
+  public function edit(Account $account) {
+    // Parent list → নিজের record বাদ
+    $accounts = Account::where('id', '!=', $account->id)
+      ->orderBy('account_code')
+      ->get();
+
+    return view('auth.accounts.edit', compact('account', 'accounts'));
+  }
+
+  public function update(Request $request, Account $account) {
+    $data = $request->validate([
+      'account_code' => [
+        'required',
+        'string',
+        'unique:accounts,account_code,' . $account->id
+      ],
+      'account_name' => ['required', 'string'],
+      'account_type' => ['required', 'in:asset,liability,capital,revenue,expense'],
+      'parent_id'    => ['nullable', 'exists:accounts,id'],
+      'is_active'    => ['nullable', 'boolean'],
+    ]);
+
+    // prevent self as parent (extra safety)
+    if ($data['parent_id'] ?? null) {
+      if ($data['parent_id'] == $account->id) {
+        return back()->withErrors(['parent_id' => 'Account cannot be its own parent']);
+      }
+    }
+
+    $data['is_active'] = $request->boolean('is_active');
+
+    $account->update($data);
+
+    return redirect()
+      ->route('accounts.index')
+      ->with('success', 'Account updated successfully');
+  }
+
   public function destroy(Account $account) {
     $account->delete();
 
