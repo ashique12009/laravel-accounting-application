@@ -13,7 +13,7 @@ class AdminUserSeeder extends Seeder {
   public function run(): void {
     User::create([
       'name'     => 'Admin',
-      'email'    => 'admin@email.com',
+      'email'    => 'admin@test.com',
       'password' => bcrypt('admin12009'),
     ]);
   }
