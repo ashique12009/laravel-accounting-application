@@ -18,6 +18,9 @@
           <x-nav-link :href="route('accounts.index')" :active="request()->routeIs('accounts.index')">
             {{ __('Accounts') }}
           </x-nav-link>
+          <x-nav-link :href="route('journal-entries.index')" :active="request()->routeIs('journal-entries.index')">
+            {{ __('Journal Entries') }}
+          </x-nav-link>
           <x-nav-link :href="route('settings.index')" :active="request()->routeIs('settings.index')">
             {{ __('Settings') }}
           </x-nav-link>
@@ -78,6 +81,10 @@
 
       <x-responsive-nav-link :href="route('accounts.index')" :active="request()->routeIs('accounts.index')">
         {{ __('Accounts') }}
+      </x-responsive-nav-link>
+      
+      <x-responsive-nav-link :href="route('journal-entries.index')" :active="request()->routeIs('journal-entries.index')">
+        {{ __('Journal Entries') }}
       </x-responsive-nav-link>
 
       <x-responsive-nav-link :href="route('settings.index')" :active="request()->routeIs('settings.index')">

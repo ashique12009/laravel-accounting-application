@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\AccountsController;
+use App\Http\Controllers\JournalEntriesController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\SettingsController;
 use Illuminate\Support\Facades\Route;
@@ -24,6 +25,9 @@ require __DIR__.'/auth.php';
 Route::middleware('auth')->group(function () {
   // Accounts
   Route::resource('accounts', AccountsController::class);
+
+  // Journal Entries
+  Route::resource('journal-entries', JournalEntriesController::class);
 
   // Settings
   Route::get('/settings', [SettingsController::class, 'index'])->name('settings.index');
