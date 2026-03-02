@@ -20,7 +20,7 @@ class JournalEntriesController extends Controller {
         ->orderBy('account_code')
         ->get();
 
-    return view('journal_entries.create', compact('accounts'));
+    return view('auth.journal_entries.create', compact('accounts'));
   }
 
   public function store(Request $request) {

@@ -13,6 +13,23 @@
     <div class="max-w-7xl mx-auto sm:px-6 lg:px-8">
       <div class="bg-white overflow-hidden shadow-sm sm:rounded-lg">
         <div class="p-6 text-gray-900">
+          
+          @if (session('success'))
+            <div class="mb-4 p-4 bg-green-100 text-green-800 rounded">
+              {{ session('success') }}
+            </div>
+          @endif
+
+          @if ($errors->any())
+            <div class="mb-4 p-4 bg-red-100 text-red-800 rounded">
+              <ul class="list-disc list-inside">
+                @foreach ($errors->all() as $error)
+                  <li>{{ $error }}</li>
+                @endforeach
+              </ul>
+            </div>
+          @endif
+
           <table class="w-full border border-gray-200">
             <thead class="bg-gray-100">
               <tr>
@@ -24,14 +41,16 @@
             <tbody>
               @foreach($journalEntries as $entry)
                 <tr>
-                  <td class="border p-2">{{ $entry->entry_date }}</td>
+                  <td class="border p-2">{{ date('d-M-Y', strtotime($entry->entry_date)) }}</td>
                   <td class="border p-2">{{ $entry->reference_no }}</td>
                   <td class="border p-2">
-                    <a href="{{ route('journal-entries.edit',$entry) }}" class="text-blue-600">Edit</a>
-                    <form method="POST" action="{{ route('journal-entries.destroy',$entry) }}" class="inline">
-                      @csrf @method('DELETE')
-                      <button class="text-red-600 ml-2">Delete</button>
-                    </form>
+                    <div class="flex justify-center">
+                      <a href="{{ route('journal-entries.edit',$entry) }}" class="text-blue-600">Edit</a>
+                      <form method="POST" action="{{ route('journal-entries.destroy',$entry) }}" class="inline">
+                        @csrf @method('DELETE')
+                        <button class="text-red-600 ml-2">Delete</button>
+                      </form>
+                    </div>
                   </td>
                 </tr>
               @endforeach
