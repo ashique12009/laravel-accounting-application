@@ -41,6 +41,9 @@
                 <x-dropdown-link :href="route('reports.general-ledger')">
                   {{ __('General Ledger') }}
                 </x-dropdown-link>
+                <x-dropdown-link :href="route('reports.trial-balance')">
+                  {{ __('Trial Balance') }}
+                </x-dropdown-link>
               </x-slot>
             </x-dropdown>
           </div>
