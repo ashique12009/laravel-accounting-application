@@ -1,0 +1,58 @@
+<?php 
+namespace App\Http\Controllers;
+
+use Illuminate\Http\Request;
+use App\Models\Account;
+use App\Models\JournalEntry;
+use App\Models\JournalEntryLine;
+use Carbon\Carbon;
+
+class ReportController extends Controller {
+
+  public function generalLedger(Request $request) {
+    $accounts = Account::orderBy('account_code')->get();
+
+    $accountId = $request->account_id;
+    $fromDate = $request->from_date;
+    $toDate = $request->to_date;
+
+    $lines = collect();
+    $runningBalance = 0;
+
+    if ($accountId) {
+      $query = JournalEntryLine::with('journalEntry')
+        ->where('account_id', $accountId)
+        ->orderBy(JournalEntry::select('entry_date')
+        ->whereColumn('journal_entries.id', 'journal_entry_lines.journal_entry_id')
+      );
+
+      if ($fromDate) {
+        $query->whereHas('journalEntry', function ($q) use ($fromDate) {
+          $q->whereDate('entry_date', '>=', $fromDate);
+        });
+      }
+
+      if ($toDate) {
+        $query->whereHas('journalEntry', function ($q) use ($toDate) {
+          $q->whereDate('entry_date', '<=', $toDate);
+        });
+      }
+
+      $lines = $query->get();
+
+      // Running balance calculation
+      foreach ($lines as $line) {
+        $runningBalance += ($line->debit - $line->credit);
+        $line->running_balance = $runningBalance;
+      }
+    }
+
+    return view('auth.reports.general_ledger', compact(
+      'accounts',
+      'lines',
+      'accountId',
+      'fromDate',
+      'toDate'
+    ));
+  }
+}

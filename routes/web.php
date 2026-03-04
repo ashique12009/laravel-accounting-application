@@ -3,6 +3,7 @@
 use App\Http\Controllers\AccountsController;
 use App\Http\Controllers\JournalEntriesController;
 use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\ReportController;
 use App\Http\Controllers\SettingsController;
 use Illuminate\Support\Facades\Route;
 
@@ -28,6 +29,10 @@ Route::middleware('auth')->group(function () {
 
   // Journal Entries
   Route::resource('journal-entries', JournalEntriesController::class);
+
+  // Reports
+  Route::get('/reports/general-ledger', [ReportController::class, 'generalLedger'])
+    ->name('reports.general-ledger');
 
   // Settings
   Route::get('/settings', [SettingsController::class, 'index'])->name('settings.index');

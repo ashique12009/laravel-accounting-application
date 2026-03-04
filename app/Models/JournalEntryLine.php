@@ -12,4 +12,8 @@ class JournalEntryLine extends Model {
     'debit',
     'credit'
   ];
+
+  public function journalEntry() {
+    return $this->belongsTo(JournalEntry::class);
+  }
 }
