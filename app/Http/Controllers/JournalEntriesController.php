@@ -64,7 +64,7 @@ class JournalEntriesController extends Controller {
     $accounts = Account::where('is_active', true)->get();
     $journalEntry->load('lines');
 
-    return view('journal_entries.edit', compact('journalEntry', 'accounts'));
+    return view('auth.journal_entries.edit', compact('journalEntry', 'accounts'));
   }
 
   public function update(Request $request, JournalEntry $journalEntry) {
@@ -94,7 +94,9 @@ class JournalEntriesController extends Controller {
       }
     });
 
-    return redirect()->route('journal-entries.index');
+    return redirect()
+      ->route('journal-entries.index')
+      ->with('success', 'Journal entry updated successfully');
   }
 
   public function destroy(JournalEntry $journalEntry) {

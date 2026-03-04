@@ -12,6 +12,8 @@
             <input type="date" name="entry_date" class="border p-2 mb-2" required>
             <label class="block mb-1">Reference No</label>
             <input type="text" name="reference_no" class="border p-2 mb-2" placeholder="Reference">
+            <label class="block mb-1">Description</label>
+            <input type="text" name="description" class="border p-2 mb-2" placeholder="Description">
           </div>
 
           <table class="w-full mb-4" id="lines">
