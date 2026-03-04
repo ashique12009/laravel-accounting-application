@@ -26,6 +26,23 @@ class ReportController extends Controller {
         ->whereColumn('journal_entries.id', 'journal_entry_lines.journal_entry_id')
       );
 
+      $openingBalance = 0;
+
+      if ($accountId && $fromDate) {
+
+        $openingLines = JournalEntryLine::where('account_id', $accountId)
+          ->whereHas('journalEntry', function ($q) use ($fromDate) {
+          $q->whereDate('entry_date', '<', $fromDate);
+        })
+        ->get();
+
+        foreach ($openingLines as $line) {
+          $openingBalance += ($line->debit - $line->credit);
+        }
+      }
+
+      $runningBalance = $openingBalance;
+
       if ($fromDate) {
         $query->whereHas('journalEntry', function ($q) use ($fromDate) {
           $q->whereDate('entry_date', '>=', $fromDate);
@@ -52,7 +69,9 @@ class ReportController extends Controller {
       'lines',
       'accountId',
       'fromDate',
-      'toDate'
+      'toDate',
+      'openingBalance',
+      'runningBalance'
     ));
   }
 }

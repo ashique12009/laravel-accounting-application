@@ -57,6 +57,14 @@
                 </tr>
               </thead>
               <tbody>
+                @if($fromDate)
+                  <tr>
+                    <td colspan="4"><strong>Opening Balance</strong></td>
+                    <td class="text-end">
+                      <strong>{{ number_format($openingBalance, 2) }}</strong>
+                    </td>
+                  </tr>
+                @endif
                 @foreach($lines as $line)
                   <tr>
                     <td>{{ $line->journalEntry->entry_date }}</td>
