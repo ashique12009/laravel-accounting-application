@@ -18,6 +18,7 @@ class ReportController extends Controller {
 
     $lines = collect();
     $runningBalance = 0;
+    $openingBalance = 0;
 
     if ($accountId) {
       $query = JournalEntryLine::with('journalEntry')
@@ -26,8 +27,6 @@ class ReportController extends Controller {
           JournalEntry::select('entry_date')
         ->whereColumn('journal_entries.id', 'journal_entry_lines.journal_entry_id')
         );
-
-      $openingBalance = 0;
 
       if ($accountId && $fromDate) {
         $openingLines = JournalEntryLine::where('account_id', $accountId)
