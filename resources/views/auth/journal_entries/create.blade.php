@@ -16,12 +16,17 @@
             <input type="text" name="description" class="border p-2 mb-2" placeholder="Description">
           </div>
 
-          <table class="w-full mb-4" id="lines">
+          <table class="w-full mb-4 border" id="lines">
+            <thead class="bg-gray-100">
             <tr>
-              <th>Account</th><th>Debit</th><th>Credit</th><th></th>
+              <th class="border p-2">Account</th>
+              <th class="border p-2">Debit</th>
+              <th class="border p-2">Credit</th>
+              <th class="border p-2"></th>
             </tr>
+            </thead>
             <tr>
-              <td>
+              <td class="border p-2">
                 <select name="lines[0][account_id]" class="border p-1">
                   @foreach($accounts as $account)
                     <option value="{{ $account->id }}">
@@ -30,9 +35,9 @@
                   @endforeach
                 </select>
               </td>
-              <td><input name="lines[0][debit]" class="border p-1"></td>
-              <td><input name="lines[0][credit]" class="border p-1"></td>
-              <td></td>
+              <td class="border p-2"><input name="lines[0][debit]" class="border p-1"></td>
+              <td class="border p-2"><input name="lines[0][credit]" class="border p-1"></td>
+              <td class="border p-2"></td>
             </tr>
           </table>
 
@@ -52,10 +57,10 @@ let index = 1;
 function addRow() {
   document.getElementById('lines').insertAdjacentHTML('beforeend', `
   <tr>
-    <td><select name="lines[${index}][account_id]" class="border p-1">@foreach($accounts as $a)<option value="{{ $a->id }}">{{ $a->account_name }}</option>@endforeach</select></td>
-    <td><input name="lines[${index}][debit]" class="border p-1"></td>
-    <td><input name="lines[${index}][credit]" class="border p-1"></td>
-    <td><button type="button" onclick="this.closest('tr').remove()">x</button></td>
+    <td class="border p-2"><select name="lines[${index}][account_id]" class="border p-1">@foreach($accounts as $a)<option value="{{ $a->id }}">{{ $a->account_name }}</option>@endforeach</select></td>
+    <td class="border p-2"><input name="lines[${index}][debit]" class="border p-1"></td>
+    <td class="border p-2"><input name="lines[${index}][credit]" class="border p-1"></td>
+    <td class="border p-2"><button type="button" onclick="this.closest('tr').remove()">x</button></td>
   </tr>`);
   index++;
 }

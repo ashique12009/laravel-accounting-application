@@ -48,7 +48,9 @@
                   <td class="border p-2">
                     <div class="flex justify-center">
                       <a href="{{ route('journal-entries.edit',$entry) }}" class="text-blue-600">Edit</a>
-                      <form method="POST" action="{{ route('journal-entries.destroy',$entry) }}" class="inline">
+                      <form method="POST" action="{{ route('journal-entries.destroy',$entry) }}" 
+                        class="inline" 
+                        onsubmit="return confirm('Are you sure?')">
                         @csrf @method('DELETE')
                         <button class="text-red-600 ml-2">Delete</button>
                       </form>
