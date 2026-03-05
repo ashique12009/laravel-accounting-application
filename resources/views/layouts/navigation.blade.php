@@ -44,6 +44,9 @@
                 <x-dropdown-link :href="route('reports.trial-balance')">
                   {{ __('Trial Balance') }}
                 </x-dropdown-link>
+                <x-dropdown-link :href="route('reports.income-statement')">
+                  {{ __('Income Statement') }}
+                </x-dropdown-link>
               </x-slot>
             </x-dropdown>
           </div>

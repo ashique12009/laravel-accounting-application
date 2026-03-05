@@ -120,4 +120,91 @@ class ReportController extends Controller {
       'toDate'
     ));
   }
+
+  public function incomeStatement(Request $request) {
+    $fromDate = $request->from_date;
+    $toDate = $request->to_date;
+
+    $revenues = Account::where('account_type', 'revenue')->with(['journalEntryLines.journalEntry'])->get();
+    $expenses = Account::where('account_type', 'expense')->with(['journalEntryLines.journalEntry'])->get();
+
+    $revenueReport = [];
+    $expenseReport = [];
+    $totalRevenue = 0;
+    $totalExpense = 0;
+
+    foreach ($revenues as $account) {
+      $query = $account->journalEntryLines();
+
+      if ($fromDate) {
+        $query->whereHas('journalEntry', function ($q) use ($fromDate) {
+          $q->whereDate('entry_date', '>=', $fromDate);
+        });
+      }
+
+      if ($toDate) {
+        $query->whereHas('journalEntry', function ($q) use ($toDate) {
+          $q->whereDate('entry_date', '<=', $toDate);
+        });
+      }
+
+      $debit = $query->sum('debit');
+      $credit = $query->sum('credit');
+
+      $balance = $credit - $debit; // Assuming revenues are credited
+
+      if ($balance != 0) {
+        $revenueReport[] = [
+          'code'   => $account->account_code,
+          'name'   => $account->account_name,
+          'amount' => $balance,
+        ];
+
+        $totalRevenue += $balance;
+      }
+    }
+
+    foreach ($expenses as $account) {
+      $query = $account->journalEntryLines();
+
+      if ($fromDate) {
+        $query->whereHas('journalEntry', function ($q) use ($fromDate) {
+          $q->whereDate('entry_date', '>=', $fromDate);
+        });
+      }
+
+      if ($toDate) {
+        $query->whereHas('journalEntry', function ($q) use ($toDate) {
+          $q->whereDate('entry_date', '<=', $toDate);
+        });
+      }
+
+      $debit = $query->sum('debit');
+      $credit = $query->sum('credit');
+
+      $balance = $debit - $credit; // Expenses are debited
+
+      if ($balance != 0) {
+        $expenseReport[] = [
+          'code'   => $account->account_code,
+          'name'   => $account->account_name,
+          'amount' => $balance,
+        ];
+
+        $totalExpense += $balance;
+      }
+    }
+
+    $netIncome = $totalRevenue - $totalExpense;
+
+    return view('auth.reports.income_statement', compact(
+      'revenueReport',
+      'expenseReport',
+      'totalRevenue',
+      'totalExpense',
+      'netIncome',
+      'fromDate',
+      'toDate'
+    ));
+  }
 }
