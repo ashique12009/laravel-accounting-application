@@ -29,15 +29,12 @@ class ReportController extends Controller {
         );
 
       if ($accountId && $fromDate) {
-        $openingLines = JournalEntryLine::where('account_id', $accountId)
+        $openingBalance = JournalEntryLine::where('account_id', $accountId)
           ->whereHas('journalEntry', function ($q) use ($fromDate) {
             $q->whereDate('entry_date', '<', $fromDate);
           })
-        ->get();
-
-        foreach ($openingLines as $line) {
-          $openingBalance += ($line->debit - $line->credit);
-        }
+          ->selectRaw('SUM(debit - credit) as balance')
+          ->value('balance') ?? 0;
       }
 
       $runningBalance = $openingBalance;
