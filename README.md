@@ -1,59 +1,155 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Accounting Application
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+A complete [Laravel](https://laravel.com)-based Accounting Management System that provides facilities for journal entries, account management, and financial report generation.
 
-## About Laravel
+## Features
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+### 1. Account Management
+- Create accounts with account code and name
+- Account types: Asset, Liability, Equity, Revenue, Expense
+- Parent-child relationship support
+- Ability to activate/deactivate accounts
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+### 2. Journal Entry
+- Double-Entry Bookkeeping system
+- Ensures equal amount of Debit and Credit for each entry
+- Entry date, reference number, and description
+- Transactional support (Database Transaction)
+- Ability to edit and delete entries
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+### 3. Financial Reports
 
-## Learning Laravel
+#### General Ledger
+- View all transactions for a specific account
+- Running balance is automatically calculated
+- Opening balance is automatically calculated
+- Date range filter support
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
+#### Trial Balance
+- View summary of Debit and Credit for all accounts
+- Ensures total Debit and Credit are equal
+- Date range filter support
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+#### Income Statement
+- Revenue accounts
+- Expense accounts
+- Net Income is calculated
+- Date range filter support
 
-## Laravel Sponsors
+## Technology Stack
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+- **Framework**: Laravel 11
+- **Database**: SQLite
+- **Frontend**: Tailwind CSS, Alpine.js
+- **Build Tool**: Vite
+- **Testing**: Pest PHP
 
-### Premium Partners
+## Installation
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+### Requirements
+- PHP 8.2+
+- Composer
+- Node.js & npm
 
-## Contributing
+### Steps
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+1. **Clone the repository**
+   ```bash
+   git clone <repository-url>
+   cd accounting-application
+   ```
 
-## Code of Conduct
+2. **Install Composer dependencies**
+   ```bash
+   composer install
+   ```
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+3. **Install Node dependencies**
+   ```bash
+   npm install
+   ```
 
-## Security Vulnerabilities
+4. **Copy environment file**
+   ```bash
+   cp .env.example .env
+   ```
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+5. **Generate application key**
+   ```bash
+   php artisan key:generate
+   ```
+
+6. **Setup database**
+   ```bash
+   php artisan migrate
+   php artisan db:seed
+   ```
+
+7. **Run the server**
+   ```bash
+   php artisan serve
+   npm run dev
+   ```
+
+8. **Access in browser**
+   ```
+   http://localhost:8000
+   ```
+
+## Database Structure
+
+### Tables
+
+- **accounts**: Account information (code, name, type, etc.)
+- **journal_entries**: Journal entry header (date, reference number, description)
+- **journal_entry_lines**: Journal entry lines (Debit, Credit)
+- **fiscal_years**: Fiscal year information
+- **users**: User accounts (login, password)
+
+## Model Relationships
+
+```
+Account
+  ├── parent() → Account (Self-referencing)
+  └── journalEntryLines() → JournalEntryLine (1:Many)
+
+JournalEntry
+  └── lines() → JournalEntryLine (1:Many)
+
+JournalEntryLine
+  ├── journalEntry() → JournalEntry
+  └── account() → Account
+```
+
+## URL Routes
+
+### Account Management
+- `GET /accounts` - View list of accounts
+- `GET /accounts/create` - Create account form
+- `POST /accounts` - Create account
+- `GET /accounts/{id}/edit` - Edit account form
+- `PATCH /accounts/{id}` - Update account
+- `DELETE /accounts/{id}` - Delete account
+
+### Journal Entry
+- `GET /journal-entries` - View list of journal entries
+- `GET /journal-entries/create` - Create entry form
+- `POST /journal-entries` - Create entry
+- `GET /journal-entries/{id}/edit` - Edit entry form
+- `PATCH /journal-entries/{id}` - Update entry
+- `DELETE /journal-entries/{id}` - Delete entry
+
+### Reports
+- `GET /reports/general-ledger` - General Ledger Report
+- `GET /reports/trial-balance` - Trial Balance Report
+- `GET /reports/income-statement` - Income Statement Report
+
+## Running Tests
+
+```bash
+php artisan test
+```
 
 ## License
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+This project is licensed under the MIT License.
