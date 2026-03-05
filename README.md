@@ -38,7 +38,7 @@ A complete [Laravel](https://laravel.com)-based Accounting Management System tha
 
 ## Technology Stack
 
-- **Framework**: Laravel 11
+- **Framework**: Laravel 12
 - **Database**: SQLite
 - **Frontend**: Tailwind CSS, Alpine.js
 - **Build Tool**: Vite
