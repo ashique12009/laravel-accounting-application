@@ -14,6 +14,12 @@ class AccountsController extends Controller {
         ->orderBy('account_code')
         ->paginate(30);
 
+    // Add balance to each account
+    $accounts->getCollection()->transform(function ($account) {
+      $account->balance = $account->getBalance();
+      return $account;
+    });
+
     return view('auth.accounts.index', compact('accounts'));
   }
 

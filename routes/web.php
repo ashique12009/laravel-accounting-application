@@ -40,6 +40,9 @@ Route::middleware('auth')->group(function () {
   Route::get('/reports/income-statement', [ReportController::class, 'incomeStatement'])
     ->name('reports.income-statement');
 
+  Route::get('/reports/balance-sheet', [ReportController::class, 'balanceSheet'])
+    ->name('reports.balance-sheet');
+
   // Settings
   Route::get('/settings', [SettingsController::class, 'index'])->name('settings.index');
   Route::post('/settings/fiscal-year', [SettingsController::class, 'updateFiscalYear'])->name('settings.fiscal-year.update');

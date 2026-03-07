@@ -21,4 +21,27 @@ class Account extends Model {
   public function journalEntryLines() {
     return $this->hasMany(JournalEntryLine::class);
   }
+
+  /**
+   * Calculate the balance of the account
+   * Different account types have different calculation methods
+   */
+  public function getBalance() {
+    $balance = 0;
+    
+    // Get all journal entry lines for this account
+    $lines = JournalEntryLine::where('account_id', $this->id)->get();
+    
+    // Calculate balance based on account type
+    match($this->account_type) {
+      'asset' => $balance = $lines->sum('debit') - $lines->sum('credit'),
+      'liability' => $balance = $lines->sum('credit') - $lines->sum('debit'),
+      'capital' => $balance = $lines->sum('credit') - $lines->sum('debit'),
+      'revenue' => $balance = $lines->sum('credit') - $lines->sum('debit'),
+      'expense' => $balance = $lines->sum('debit') - $lines->sum('credit'),
+      default => $balance = 0
+    };
+    
+    return $balance;
+  }
 }

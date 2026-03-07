@@ -41,6 +41,7 @@
                 <th class="border px-4 py-2 text-left">Name</th>
                 <th class="border px-4 py-2 text-left">Type</th>
                 <th class="border px-4 py-2 text-left">Parent</th>
+                <th class="border px-4 py-2 text-right">Balance</th>
                 <th class="border px-4 py-2 text-center">Status</th>
                 <th class="border px-4 py-2 text-center">Action</th>
               </tr>
@@ -63,6 +64,12 @@
 
                   <td class="border px-4 py-2">
                     {{ $account->parent?->account_name ?? '-' }}
+                  </td>
+
+                  <td class="border px-4 py-2 text-right font-semibold">
+                    <span class="{{ $account->balance >= 0 ? 'text-green-600' : 'text-red-600' }}">
+                      {{ number_format($account->balance, 2) }}
+                    </span>
                   </td>
 
                   <td class="border px-4 py-2 text-center">

@@ -207,4 +207,122 @@ class ReportController extends Controller {
       'toDate'
     ));
   }
+
+  public function balanceSheet(Request $request) {
+    $asOfDate = $request->as_of_date ?? Carbon::now()->format('Y-m-d');
+
+    $assets = Account::where('account_type', 'asset')->with(['journalEntryLines.journalEntry'])->get();
+    $liabilities = Account::where('account_type', 'liability')->with(['journalEntryLines.journalEntry'])->get();
+    $equity = Account::where('account_type', 'capital')->with(['journalEntryLines.journalEntry'])->get();
+
+    $assetReport = [];
+    $liabilityReport = [];
+    $equityReport = [];
+    $totalAssets = 0;
+    $totalLiabilities = 0;
+    $totalEquity = 0;
+
+    // Calculate Assets
+    foreach ($assets as $account) {
+      $balance = JournalEntryLine::where('account_id', $account->id)
+        ->whereHas('journalEntry', function ($q) use ($asOfDate) {
+          $q->whereDate('entry_date', '<=', $asOfDate);
+        })
+        ->selectRaw('SUM(debit - credit) as balance')
+        ->value('balance') ?? 0;
+
+      if ($balance != 0) {
+        $assetReport[] = [
+          'code'   => $account->account_code,
+          'name'   => $account->account_name,
+          'amount' => $balance,
+        ];
+
+        $totalAssets += $balance;
+      }
+    }
+
+    // Calculate Liabilities
+    foreach ($liabilities as $account) {
+      $balance = JournalEntryLine::where('account_id', $account->id)
+        ->whereHas('journalEntry', function ($q) use ($asOfDate) {
+          $q->whereDate('entry_date', '<=', $asOfDate);
+        })
+        ->selectRaw('SUM(credit - debit) as balance')
+        ->value('balance') ?? 0;
+
+      if ($balance != 0) {
+        $liabilityReport[] = [
+          'code'   => $account->account_code,
+          'name'   => $account->account_name,
+          'amount' => $balance,
+        ];
+
+        $totalLiabilities += $balance;
+      }
+    }
+
+    // Calculate Capital/Equity
+    foreach ($equity as $account) {
+      $balance = JournalEntryLine::where('account_id', $account->id)
+        ->whereHas('journalEntry', function ($q) use ($asOfDate) {
+          $q->whereDate('entry_date', '<=', $asOfDate);
+        })
+        ->selectRaw('SUM(credit - debit) as balance')
+        ->value('balance') ?? 0;
+
+      if ($balance != 0) {
+        $equityReport[] = [
+          'code'   => $account->account_code,
+          'name'   => $account->account_name,
+          'amount' => $balance,
+        ];
+
+        $totalEquity += $balance;
+      }
+    }
+
+    // Calculate Net Income (Retained Earnings)
+    $revenues = Account::where('account_type', 'revenue')->get();
+    $expenses = Account::where('account_type', 'expense')->get();
+    
+    $totalRevenue = 0;
+    $totalExpense = 0;
+
+    foreach ($revenues as $account) {
+      $balance = JournalEntryLine::where('account_id', $account->id)
+        ->whereHas('journalEntry', function ($q) use ($asOfDate) {
+          $q->whereDate('entry_date', '<=', $asOfDate);
+        })
+        ->selectRaw('SUM(credit - debit) as balance')
+        ->value('balance') ?? 0;
+
+      $totalRevenue += $balance;
+    }
+
+    foreach ($expenses as $account) {
+      $balance = JournalEntryLine::where('account_id', $account->id)
+        ->whereHas('journalEntry', function ($q) use ($asOfDate) {
+          $q->whereDate('entry_date', '<=', $asOfDate);
+        })
+        ->selectRaw('SUM(debit - credit) as balance')
+        ->value('balance') ?? 0;
+
+      $totalExpense += $balance;
+    }
+
+    $retainedEarnings = $totalRevenue - $totalExpense;
+    $totalEquity += $retainedEarnings;
+
+    return view('auth.reports.balance_sheet', compact(
+      'assetReport',
+      'liabilityReport',
+      'equityReport',
+      'totalAssets',
+      'totalLiabilities',
+      'totalEquity',
+      'retainedEarnings',
+      'asOfDate'
+    ));
+  }
 }
