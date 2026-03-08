@@ -69,8 +69,6 @@ class AccountsController extends Controller {
         $account->children = collect();
         $account->total_balance = $account->getBalance();
       }
-
-      dd($account);
       
       return $account;
     });
