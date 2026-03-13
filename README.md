@@ -153,3 +153,21 @@ php artisan test
 ## License
 
 This project is licensed under the MIT License.
+
+## Few screenshots:
+<img width="3024" height="1498" alt="Image" src="https://github.com/user-attachments/assets/0ad0959f-a024-473a-8035-b9efe59061f2" />
+
+<img width="3024" height="3442" alt="Image" src="https://github.com/user-attachments/assets/cb11dc6c-1fd9-4f26-a43c-748f8ade19c8" />
+
+<img width="3024" height="1498" alt="Image" src="https://github.com/user-attachments/assets/39e16129-6f70-4df5-828f-a726014b5be3" />
+
+<img width="3024" height="1498" alt="Image" src="https://github.com/user-attachments/assets/5dc35e75-1097-4369-b600-84f9e41108d8" />
+
+Reports:
+<img width="3024" height="1498" alt="Image" src="https://github.com/user-attachments/assets/ddb96c81-548a-4c4b-abf1-b514df8d03f9" />
+
+<img width="3024" height="1580" alt="Image" src="https://github.com/user-attachments/assets/ab90dfb4-f612-44ba-851c-57309fc19e7a" />
+
+<img width="3024" height="1688" alt="Image" src="https://github.com/user-attachments/assets/ef7cc9e2-03cc-40c4-9b36-52ad75a1e6b9" />
+
+<img width="3024" height="1976" alt="Image" src="https://github.com/user-attachments/assets/a2c45e0e-5c4a-43f5-a8a1-2c6427dbbdec" />
