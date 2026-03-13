@@ -36,6 +36,7 @@
                 <th class="border p-2">Date</th>
                 <th class="border p-2">Reference</th>
                 <th class="border p-2">Description</th>
+                <th class="border p-2">Amount</th>
                 <th class="border p-2">Action</th>
               </tr>
             </thead>
@@ -45,6 +46,7 @@
                   <td class="border p-2">{{ date('d-M-Y', strtotime($entry->entry_date)) }}</td>
                   <td class="border p-2">{{ $entry->reference_no }}</td>
                   <td class="border p-2">{{ $entry->description }}</td>
+                  <td class="border p-2">{{ number_format($entry->total_debit ?: $entry->total_credit, 2) }}</td>
                   <td class="border p-2">
                     <div class="flex justify-center">
                       <a href="{{ route('journal-entries.edit',$entry) }}" class="text-blue-600">Edit</a>

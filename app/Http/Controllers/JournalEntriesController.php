@@ -10,7 +10,8 @@ use Illuminate\Support\Facades\DB;
 class JournalEntriesController extends Controller {
 
   public function index() {
-    $journalEntries = JournalEntry::latest()->get();
+    // load the lines so we can calculate totals in the view or via accessor
+    $journalEntries = JournalEntry::with('lines')->latest()->get();
 
     return view('auth.journal_entries.index', compact('journalEntries'));
   }
